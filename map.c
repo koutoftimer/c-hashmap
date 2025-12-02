@@ -9,7 +9,10 @@
 #include <string.h>
 //#include <stdio.h>
 
-#define HASHMAP_DEFAULT_CAPACITY 20
+// Allows to set default capacity during compilation via -DHASHMAP_DEFAULT_CAPACITY
+#ifndef HASHMAP_DEFAULT_CAPACITY
+#  define HASHMAP_DEFAULT_CAPACITY 20
+#endif
 #define HASHMAP_MAX_LOAD 0.75f
 #define HASHMAP_RESIZE_FACTOR 2
 
