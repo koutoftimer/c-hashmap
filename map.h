@@ -25,7 +25,19 @@ typedef struct hashmap hashmap;
 // `usr` is a user pointer which can be passed through `hashmap_iterate`.
 typedef int (*hashmap_callback)(const void *key, size_t ksize, uintptr_t value, void *usr);
 
-hashmap* hashmap_create(void);
+// Optional arguments to `hashmap_create`.
+struct hashmap_create_opts {
+  int capacity;
+};
+
+// Improves UX by reducing needed boilerplate.
+// Example:
+//     hashmap_create(.capacity = 1000) // custom capacity
+//     hashmap_create()                 // zero initialized means default capacity
+#define hashmap_create(opts) \
+        hashmap_create_impl((struct hashmap_create_opts){opts})
+
+hashmap* hashmap_create_impl(struct hashmap_create_opts opts);
 
 // only frees the hashmap object and buckets.
 // does not call free on each element's `key` or `value`.

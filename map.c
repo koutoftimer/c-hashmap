@@ -46,7 +46,7 @@ struct hashmap
 	struct bucket* last;
 };
 
-hashmap* hashmap_create(void)
+hashmap* hashmap_create_impl(struct hashmap_create_opts opts)
 {
 	hashmap* m = malloc(sizeof(hashmap));
 	if (m == NULL)
@@ -54,14 +54,16 @@ hashmap* hashmap_create(void)
 		return NULL;
 	}
 
-	m->capacity = HASHMAP_DEFAULT_CAPACITY;
+	// If opts was zero initialized, in other words, no custom capacity provided,
+	// use `HASHMAP_DEFAULT_CAPACITY`.
+	m->capacity = opts.capacity ? opts.capacity : HASHMAP_DEFAULT_CAPACITY;
 	m->count = 0;
 	
 	#ifdef __HASHMAP_REMOVABLE
 	m->tombstone_count = 0;
 	#endif
 
-	m->buckets = calloc(HASHMAP_DEFAULT_CAPACITY, sizeof(struct bucket));
+	m->buckets = calloc(m->capacity, sizeof(struct bucket));
 	if (m->buckets == NULL) {
 		free(m);
 		return NULL;
